@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schemadrift"
+version = "0.1.0"
+description = "Catch schema drift in recurring CSV, SQLite and parquet data drops before it breaks your pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+schemadrift = "schemadrift.cli:main"
+
+[tool.setuptools]
+packages = ["schemadrift"]
